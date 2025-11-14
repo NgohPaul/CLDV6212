@@ -1,6 +1,4 @@
-﻿using ABCRetailers.Services; // ✅ make sure this matches your namespace for the service
-
-namespace ABCRetailers
+namespace ABCRetails
 {
     public class Program
     {
@@ -11,15 +9,13 @@ namespace ABCRetailers
             // Add services to the container.
             builder.Services.AddControllersWithViews();
 
-            // ✅ Register AzureStorageService for Dependency Injection
-            builder.Services.AddScoped<IAzureStorageService, AzureStorageService>();
-
             var app = builder.Build();
 
             // Configure the HTTP request pipeline.
             if (!app.Environment.IsDevelopment())
             {
                 app.UseExceptionHandler("/Home/Error");
+                // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
                 app.UseHsts();
             }
 
